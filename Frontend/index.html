@@ -6,10 +6,12 @@
     <title>RIC Student Portfolios</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="home-page">
     <header class="site-header">
         <nav class="navbar" aria-label="Main navigation">
-            <a class="logo" href="index.html">Portfolios Bros</a>
+            <a class="logo" href="index.html">
+    <img src="logo.png" alt="Portfolio Bros" class="site-logo">
+</a>
 
             
           <div class="nav-links">
@@ -22,20 +24,50 @@
 
     <main>
         <section class="hero">
-            <p class="eyebrow">--</p>
-            <h1>Your work deserves<br>more than a résumé.</h1>
-            <p class="hero-description">
-                Bring your projects, skills, and experience together
-                in a portfolio that shows what you can do.
-            </p>
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <h1>Your work deserves more than a résumé.</h1>
+                    <p class="hero-description">
+                        Showcase your projects, skills, and experience in one professional student portfolio.
+                    </p>
 
-            <div class="hero-actions">
-                <a class="button button-primary" href="register.html">
-                    Create Your Portfolio
-                </a>
-                <a class="button button-secondary" href="portfolio.html">
-                    View Sample Portfolio
-                </a>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="register.html">
+                            Create Your Portfolio
+                        </a>
+                        <a class="button button-secondary" href="portfolio.html">
+                            View Sample Portfolio
+                        </a>
+                    </div>
+                </div>
+
+                <article class="preview-card" aria-label="Sample student portfolio preview">
+                    <p class="preview-label">Sample portfolio</p>
+                    <div class="preview-profile">
+                        <div class="preview-avatar" aria-hidden="true">AM</div>
+                        <div>
+                            <h2>Alex Morgan</h2>
+                            <p>Computer Information Systems</p>
+                        </div>
+                    </div>
+                    <ul class="preview-skills" aria-label="Student skills">
+                        <li>HTML &amp; CSS</li>
+                        <li>JavaScript</li>
+                        <li>SQL</li>
+                    </ul>
+                    <div class="preview-projects">
+                        <article>
+                            <p>Web Development</p>
+                            <h3>Student Portfolio Website</h3>
+                            <span>Responsive pages and accessible layouts.</span>
+                        </article>
+                        <article>
+                            <p>Data Analysis</p>
+                            <h3>Campus Data Project</h3>
+                            <span>Explored trends with SQL and Excel.</span>
+                        </article>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -44,7 +76,11 @@
 
             <div class="feature-grid">
                 <article class="feature-card">
-                    <span class="feature-number" aria-hidden="true">01</span>
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="img">
+                            <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5zM8 8h8v2H8zm0 4h8v2H8zm0 4h5v2H8z"/>
+                        </svg>
+                    </div>
                     <h3>Show your projects</h3>
                     <p>
                         Give your coursework and personal projects a home,
@@ -53,7 +89,11 @@
                 </article>
 
                 <article class="feature-card">
-                    <span class="feature-number" aria-hidden="true">02</span>
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="img">
+                            <path d="M12 2l2.6 5.27 5.82.85-4.21 4.1.99 5.79L12 15.27l-5.2 2.74.99-5.79-4.21-4.1 5.82-.85z"/>
+                        </svg>
+                    </div>
                     <h3>Highlight your skills</h3>
                     <p>
                         Help employers understand your strengths through
@@ -62,7 +102,11 @@
                 </article>
 
                 <article class="feature-card">
-                    <span class="feature-number" aria-hidden="true">03</span>
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="img">
+                            <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8a7 7 0 0 1 14 0z"/>
+                        </svg>
+                    </div>
                     <h3>Share your story</h3>
                     <p>
                         Bring everything together on one page you can
@@ -71,10 +115,42 @@
                 </article>
             </div>
         </section>
+
+        <section class="how-it-works" aria-labelledby="how-title">
+            <div class="section-heading">
+                <p>Simple and student-focused</p>
+                <h2 id="how-title">How it works</h2>
+            </div>
+            <ol class="steps">
+                <li>
+                    <span aria-hidden="true">1</span>
+                    <h3>Add your details</h3>
+                    <p>Start with your name, major, and experience.</p>
+                </li>
+                <li>
+                    <span aria-hidden="true">2</span>
+                    <h3>Showcase your work</h3>
+                    <p>Add projects and the skills behind them.</p>
+                </li>
+                <li>
+                    <span aria-hidden="true">3</span>
+                    <h3>Preview your portfolio</h3>
+                    <p>See everything come together in one page.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="home-cta" aria-labelledby="cta-title">
+            <div>
+                <p>Ready to get started?</p>
+                <h2 id="cta-title">Build a portfolio that shows what you can do.</h2>
+            </div>
+            <a class="button button-primary" href="register.html">Create Your Portfolio</a>
+        </section>
     </main>
 
     <footer class="site-footer">
-        <p>RIC Student Portfolios · A student-built project</p>
+        <p>Portfolio Bros · Student portfolio platform</p>
     </footer>
 </body>
 </html>
