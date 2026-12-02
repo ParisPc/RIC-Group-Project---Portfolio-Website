@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RIC Student Portfolios</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="homepage.js" defer></script>
 </head>
 <body class="home-page">
     <header class="site-header">
@@ -15,7 +16,7 @@
 
             
           <div class="nav-links">
-    <a href="#features">Features</a>
+    <a href="#how-it-works">How It Works</a>
     <a href="editor.html">Editor Preview</a>
     <a href="login.html">Sign In</a>
 </div>
@@ -71,73 +72,148 @@
             </div>
         </section>
 
-        <section class="features" id="features" aria-labelledby="features-title">
-            <h2 id="features-title">Turn your experience into opportunity.</h2>
-
-            <div class="feature-grid">
-                <article class="feature-card">
-                    <div class="feature-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" role="img">
-                            <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5zM8 8h8v2H8zm0 4h8v2H8zm0 4h5v2H8z"/>
-                        </svg>
-                    </div>
-                    <h3>Show your projects</h3>
-                    <p>
-                        Give your coursework and personal projects a home,
-                        with descriptions and links to your work.
-                    </p>
-                </article>
-
-                <article class="feature-card">
-                    <div class="feature-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" role="img">
-                            <path d="M12 2l2.6 5.27 5.82.85-4.21 4.1.99 5.79L12 15.27l-5.2 2.74.99-5.79-4.21-4.1 5.82-.85z"/>
-                        </svg>
-                    </div>
-                    <h3>Highlight your skills</h3>
-                    <p>
-                        Help employers understand your strengths through
-                        your education, experience, and technical skills.
-                    </p>
-                </article>
-
-                <article class="feature-card">
-                    <div class="feature-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" role="img">
-                            <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8a7 7 0 0 1 14 0z"/>
-                        </svg>
-                    </div>
-                    <h3>Share your story</h3>
-                    <p>
-                        Bring everything together on one page you can
-                        share with employers and professional connections.
-                    </p>
-                </article>
+        <section class="how-it-works" id="how-it-works" aria-labelledby="how-title" aria-roledescription="carousel">
+            <div class="how-it-works-inner">
+            <div class="section-heading">
+                <h2 id="how-title">How it works</h2>
+            </div>
+            <div class="steps-viewport" tabindex="0" aria-label="How it works steps. Use the left and right arrow keys to change steps.">
+                <ol class="steps" aria-live="polite">
+                    <li class="step-slide" role="group" aria-roledescription="slide" aria-label="Step 1 of 3">
+                        <div class="step-copy">
+                            <p class="step-label">STEP 01 / 03</p>
+                            <h3>Start with your story.</h3>
+                            <p>Start with your name, major, and experience.</p>
+                        </div>
+                        <figure class="step-visual" aria-label="Example editor profile for Alex Morgan">
+                            <figcaption>EXAMPLE · PROFILE EDITOR</figcaption>
+                            <div class="example-window">
+                                <div class="example-window-heading">
+                                    <strong>Profile</strong>
+                                    <span>Draft</span>
+                                </div>
+                                <div class="example-field">
+                                    <span>Full name</span>
+                                    <strong>Alex Morgan</strong>
+                                </div>
+                                <div class="example-field">
+                                    <span>Major</span>
+                                    <strong>Computer Information Systems</strong>
+                                </div>
+                                <div class="example-field example-field-bio">
+                                    <span>About me</span>
+                                    <p>Interested in turning everyday problems into practical technology solutions.</p>
+                                </div>
+                            </div>
+                        </figure>
+                    </li>
+                    <li class="step-slide" role="group" aria-roledescription="slide" aria-label="Step 2 of 3" hidden>
+                        <div class="step-copy">
+                            <p class="step-label">STEP 02 / 03</p>
+                            <h3>Put your work in the spotlight.</h3>
+                            <p>Add projects and the skills behind them.</p>
+                        </div>
+                        <figure class="step-visual" aria-label="Example project entry for Alex Morgan">
+                            <figcaption>EXAMPLE · PROJECT ENTRY</figcaption>
+                            <article class="example-project">
+                                <p class="example-category">WEB DEVELOPMENT</p>
+                                <h4>Student Portfolio Website</h4>
+                                <p class="example-author">By Alex Morgan</p>
+                                <p class="example-description">A team project designed to help students present their skills, experience, and coursework online.</p>
+                                <div class="example-project-detail">
+                                    <strong>My contribution</strong>
+                                    <p>Built page layouts and responsive styling.</p>
+                                </div>
+                                <div class="example-project-detail">
+                                    <strong>Tools</strong>
+                                    <ul class="example-tools">
+                                        <li>HTML</li>
+                                        <li>CSS</li>
+                                    </ul>
+                                </div>
+                            </article>
+                        </figure>
+                    </li>
+                    <li class="step-slide" role="group" aria-roledescription="slide" aria-label="Step 3 of 3" hidden>
+                        <div class="step-copy">
+                            <p class="step-label">STEP 03 / 03</p>
+                            <h3>See it all come together.</h3>
+                            <p>See everything come together in one page.</p>
+                        </div>
+                        <figure class="step-visual step-visual-portfolio" aria-label="Example portfolio for Alex Morgan">
+                            <figcaption>EXAMPLE · STUDENT PORTFOLIO</figcaption>
+                            <div class="example-profile">
+                                <div class="example-avatar" aria-hidden="true">AM</div>
+                                <div>
+                                    <strong>Alex Morgan</strong>
+                                    <p>Computer Information Systems · Class of 2027</p>
+                                </div>
+                            </div>
+                            <p class="example-portfolio-bio">Interested in turning everyday problems into practical technology solutions.</p>
+                            <div class="example-portfolio-section">
+                                <strong>Skills</strong>
+                                <ul class="example-tools">
+                                    <li>HTML &amp; CSS</li>
+                                    <li>JavaScript</li>
+                                    <li>SQL</li>
+                                </ul>
+                            </div>
+                            <article class="example-portfolio-project">
+                                <p class="example-category">FEATURED PROJECT</p>
+                                <h4>Student Portfolio Website</h4>
+                                <p>A team project built to help students share their work.</p>
+                            </article>
+                        </figure>
+                    </li>
+                </ol>
+            </div>
+            <nav class="step-navigation" aria-label="Choose a step">
+                <button class="step-navigation-button" type="button" aria-label="Step 1: Your details" aria-current="step">Your details</button>
+                <button class="step-navigation-button" type="button" aria-label="Step 2: Your work">Your work</button>
+                <button class="step-navigation-button" type="button" aria-label="Step 3: Your portfolio">Your portfolio</button>
+            </nav>
+            <div class="carousel-controls">
+                <button class="carousel-arrow carousel-previous" type="button" aria-label="Previous step">
+                    <span aria-hidden="true">&#8592;</span>
+                </button>
+                <span class="current-step" aria-live="polite" aria-atomic="true">Step 01 of 03</span>
+                <button class="carousel-arrow carousel-next" type="button" aria-label="Next step">
+                    <span aria-hidden="true">&#8594;</span>
+                </button>
+            </div>
             </div>
         </section>
 
-        <section class="how-it-works" aria-labelledby="how-title">
-            <div class="section-heading">
-                <p>Simple and student-focused</p>
-                <h2 id="how-title">How it works</h2>
+        <section class="home-testimonials" aria-labelledby="testimonial-title">
+            <div class="home-testimonials-inner">
+                <div class="testimonial-heading">
+                    <h2 id="testimonial-title">Example student feedback</h2>
+                </div>
+                <div class="testimonial-quotes">
+                    <figure class="testimonial-quote">
+                        <div class="testimonial-stars" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>
+                            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>
+                            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>
+                            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>
+                            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>
+                        </div>
+                        <blockquote>“It helped me explain what I actually contributed to my class projects.”</blockquote>
+                        <figcaption>— Alex M., <span>student</span></figcaption>
+                    </figure>
+                    <figure class="testimonial-quote">
+                        <div class="testimonial-stars" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>
+                            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>
+                            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>
+                            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>
+                            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>
+                        </div>
+                        <blockquote>“Having my skills and projects together makes my work easier to present.”</blockquote>
+                        <figcaption>— Jordan T., <span>student</span></figcaption>
+                    </figure>
+                </div>
             </div>
-            <ol class="steps">
-                <li>
-                    <span aria-hidden="true">1</span>
-                    <h3>Add your details</h3>
-                    <p>Start with your name, major, and experience.</p>
-                </li>
-                <li>
-                    <span aria-hidden="true">2</span>
-                    <h3>Showcase your work</h3>
-                    <p>Add projects and the skills behind them.</p>
-                </li>
-                <li>
-                    <span aria-hidden="true">3</span>
-                    <h3>Preview your portfolio</h3>
-                    <p>See everything come together in one page.</p>
-                </li>
-            </ol>
         </section>
 
         <section class="home-cta" aria-labelledby="cta-title">
