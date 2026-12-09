@@ -1,0 +1,24 @@
+Create an RDS MySQL 8.0 instance.
+
+Connect as the master user, and make sure the security group allows port 3306 from their IP or the web server.
+
+Run only one schema file: portfolio_schema.sql (secured) or portfolio_schema_no_security.sql.
+* I made one without the security options if the secure one doesnt work well the unsecured might work.
+
+In the secured version, replace REPLACE_WITH_STRONG_PASSWORD before running.
+
+portfolio_test_data.sql is for a dev database only. Don't run it on the live site it was just for testing.
+
+For whoever writes the backend
+
+Use the exact lowercase table names: users, portfolios, projects, education, skills, user_skills. RDS treats table names as case-sensitive.
+
+Hash passwords with bcrypt or argon2 before saving them in password_hash.
+
+Use parameterized queries everywhere, so users input can't inject SQL.
+
+The register form's username goes in users.username. The editor's "Major" goes in education.field_of_study, and "Expected graduation" goes in education.end_date.
+
+Split the editor's comma-separated skills in the app and store each one in skills, linked through user_skills.
+
+If you use the secured version, connect as portfolio_app and read public pages from the public_portfolios view.
