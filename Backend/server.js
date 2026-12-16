@@ -1,14 +1,30 @@
 require('dotenv').config({path:require('path').join(__dirname,'.env')});
 const express=require('express'), mysql=require('mysql2/promise'), bcrypt=require('bcryptjs'), session=require('express-session'), path=require('path'), fs=require('fs');
 const {rateLimit}=require('express-rate-limit');
+const MySQLSessionStore=require('./mysql-session-store');
 const app=express();
-if(process.env.NODE_ENV==='production') throw Error('Configure persistent sessions and HTTPS before production');
+const isProduction=process.env.NODE_ENV==='production';
 if((process.env.SESSION_SECRET||'').length<32) throw Error('Set SESSION_SECRET to at least 32 random characters');
+function parseTrustProxy(value){
+if(!value||!value.trim())return false;
+const setting=value.trim();
+if(setting==='*'||setting.toLowerCase()==='true')throw Error('TRUST_PROXY must name trusted proxy addresses or an exact hop count');
+if(/^\d+$/.test(setting))return Number(setting);
+const proxies=setting.split(',').map(proxy=>proxy.trim());
+if(proxies.some(proxy=>!proxy))throw Error('TRUST_PROXY contains an empty proxy entry');
+return proxies.length===1?proxies[0]:proxies;
+}
+const trustProxy=parseTrustProxy(process.env.TRUST_PROXY||'');
+if(isProduction&&(!trustProxy||trustProxy===0))throw Error('Set TRUST_PROXY to the actual reverse-proxy address or hop count in production');
+if(isProduction&&!process.env.DB_SSL_CA)throw Error('Set DB_SSL_CA to a trusted MySQL CA certificate in production');
+app.set('trust proxy',trustProxy);
 const db=mysql.createPool({host:process.env.DB_HOST||'127.0.0.1',port:Number(process.env.DB_PORT||3306),database:process.env.DB_NAME||'portfolio_website',user:process.env.DB_USER||'portfolio_app',password:process.env.DB_PASSWORD,dateStrings:true,connectionLimit:10,...(process.env.DB_SSL_CA?{ssl:{ca:fs.readFileSync(process.env.DB_SSL_CA),rejectUnauthorized:true}}:{})});
+const sessionStore=new MySQLSessionStore(db);
 app.disable('x-powered-by');
 app.use(express.json({limit:'128kb'}));
 app.use('/api',(req,res,next)=>{res.set('Cache-Control','no-store');if(!['GET','HEAD','OPTIONS'].includes(req.method)&&!req.is('application/json'))return res.status(415).json({error:'JSON required'});next();});
-app.use(session({name:'portfolio.sid',secret:process.env.SESSION_SECRET,resave:false,saveUninitialized:false,cookie:{httpOnly:true,sameSite:'strict',maxAge:28800000}}));
+sessionStore.on('storeError',error=>console.error('Session cleanup failed:',error.code||error.name));
+app.use(session({name:'portfolio.sid',store:sessionStore,secret:process.env.SESSION_SECRET,resave:false,saveUninitialized:false,cookie:{httpOnly:true,secure:isProduction,sameSite:'strict',maxAge:28800000}}));
 const wrap=fn=>(req,res,next)=>Promise.resolve(fn(req,res,next)).catch(next);
 const fail=(status,message)=>Object.assign(Error(message),{status});
 function field(b,k,max,required=false){const v=b[k]??'';if(typeof v!=='string'||v.trim().length>max||(required&&!v.trim()))throw fail(400,'Invalid '+k);return v.trim();}
@@ -16,6 +32,13 @@ const auth=(req,res,next)=>req.session.userId?next():res.status(401).json({error
 const limit=rateLimit({windowMs:900000,limit:30,handler:(req,res)=>res.status(429).json({error:'Too many attempts'})});
 const signIn=(req,id)=>new Promise((resolve,reject)=>req.session.regenerate(e=>{if(e)return reject(e);req.session.userId=id;req.session.save(e=>e?reject(e):resolve());}));
 app.get('/api/health',wrap(async(req,res)=>{await db.query('SELECT 1');res.json({ok:true});}));
+app.get('/api/session',wrap(async(req,res)=>{
+if(!req.session.userId)return res.json({authenticated:false});
+const [[user]]=await db.execute('SELECT first_name,last_name,username FROM users WHERE user_id=?',[req.session.userId]);
+if(!user)return res.json({authenticated:false});
+const firstName=user.first_name;
+res.json({authenticated:true,firstName,fullName:(firstName+' '+user.last_name).trim(),username:user.username});
+}));
 app.post('/api/register',limit,wrap(async(req,res)=>{
 const b=req.body||{},first=field(b,'first-name',50,true),last=field(b,'last-name',50,true),username=field(b,'username',30,true),email=field(b,'email',100,true).toLowerCase(),password=b.password;
 if(!/^[a-zA-Z0-9_-]{3,30}$/.test(username)||!/^\S+@\S+\.\S+$/.test(email)||typeof password!=='string'||password.length<8||Buffer.byteLength(password)>72)throw fail(400,'Use a valid email, username (3–30 characters) and password (8–72 bytes)');
@@ -63,4 +86,25 @@ await c.commit();res.json({ok:true});}catch(e){await c.rollback();throw e;}final
 app.use('/api',(req,res)=>res.status(404).json({error:'Not found'}));
 app.use(express.static(path.join(__dirname,'../Frontend')));
 app.use((err,req,res,next)=>{if(err.code==='ER_DUP_ENTRY')return res.status(409).json({error:'Email or username already exists'});if(err.status&&err.status<500)return res.status(err.status).json({error:err.message});console.error(err.code||err.name);res.status(500).json({error:'Server or database error'});});
-db.query('SELECT 1').then(()=>app.listen(Number(process.env.PORT||3000),'127.0.0.1',()=>console.log('Portfolio Bros ready'))).catch(e=>{console.error('Database connection failed:',e.code||e.message);process.exit(1);});
+const port=process.env.PORT?Number(process.env.PORT):3000;
+const host=(process.env.HOST||'127.0.0.1').trim();
+if(!Number.isInteger(port)||port<1||port>65535)throw Error('PORT must be an integer from 1 to 65535');
+if(!host)throw Error('HOST must not be empty');
+async function start(){
+await db.query('SELECT 1');
+try{await db.query('SELECT session_id FROM portfolio_sessions LIMIT 0');}
+catch(error){if(error.code==='ER_NO_SUCH_TABLE'||error.code==='ER_TABLEACCESS_DENIED_ERROR')throw Error('Apply Backend/migrations/001-portfolio-sessions.sql and grant the app account access before starting the backend');throw error;}
+const server=app.listen(port,host,()=>console.log('Portfolio Bros ready on '+host+':'+port));
+server.on('error',error=>{console.error('Backend listener failed:',error.code||error.name);sessionStore.close();db.end().finally(()=>process.exit(1));});
+let shuttingDown=false;
+const shutdown=()=>{
+if(shuttingDown)return;
+shuttingDown=true;
+const shutdownDeadline=setTimeout(()=>{console.error('Backend shutdown timed out');sessionStore.close();process.exit(1);},15000);
+const closeConnections=setTimeout(()=>{if(typeof server.closeAllConnections==='function')server.closeAllConnections();},5000);
+server.close(()=>{clearTimeout(closeConnections);sessionStore.close();db.end().then(()=>{clearTimeout(shutdownDeadline);process.exit(0);}).catch(error=>{clearTimeout(shutdownDeadline);console.error('Database shutdown failed:',error.code||error.name);process.exit(1);});});
+};
+process.once('SIGINT',shutdown);
+process.once('SIGTERM',shutdown);
+}
+start().catch(error=>{console.error('Backend startup failed:',error.message||error.code||error.name);sessionStore.close();db.end().finally(()=>process.exit(1));});

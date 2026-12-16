@@ -19,5 +19,4 @@ form.addEventListener('submit',async e=>{
  catch(e){message.textContent=e.message;if(e.status===401)location.replace('login.html');}
  finally{submit.disabled=false;}
 });
-document.getElementById('logout').addEventListener('click',async()=>{try{await api('/logout','POST',{});location.href='login.html';}catch(e){message.textContent=e.message;}});
 init();

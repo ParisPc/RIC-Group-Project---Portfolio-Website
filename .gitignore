@@ -1,0 +1,15 @@
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules/
+**/*.pem
+**/*.key
+**/*.crt
+**/*.cer
+**/*.p12
+**/*.pfx
+**/*.jks
+**/*.keystore
+**/*.sql.tmp
+**/*.tmp.sql
+**/*.temp.sql

@@ -3,7 +3,10 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js"
+    "check": "node --check server.js && node --check mysql-session-store.js && node --check test/integration.test.js && node --check test/mysql-session-store.test.js",
+    "test": "node --test",
+    "test:integration": "node --test test/integration.test.js",
+    "test:unit": "node --test test/mysql-session-store.test.js"
   },
   "dependencies": {
     "express": "^4.21.2",

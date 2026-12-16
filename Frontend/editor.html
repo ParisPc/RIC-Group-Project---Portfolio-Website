@@ -16,6 +16,9 @@
             <div class="nav-links">
                 <a href="index.html">Home</a>
                 <a href="portfolio.html">Sample Portfolio</a>
+                <a href="login.html" data-auth-state="signed-out">Sign In</a>
+                <a href="register.html" data-auth-state="signed-out">Create Account</a>
+                <div class="profile-menu" data-profile-menu hidden></div>
             </div>
         </nav>
     </header>
@@ -144,7 +147,6 @@
 
             <div class="form-group"><label for="visibility">Visibility</label><select id="visibility"><option value="private">Private draft</option><option value="public">Public portfolio</option></select></div>
             <p id="public-link"></p>
-            <button type="button" id="logout" class="button">Sign out</button>
             <div class="editor-actions">
                 <button class="button button-primary" type="submit">
                     Save Portfolio
@@ -164,5 +166,6 @@
 
     <script src="api.js"></script>
     <script src="editor.js"></script>
+    <script src="navigation.js"></script>
 </body>
 </html>

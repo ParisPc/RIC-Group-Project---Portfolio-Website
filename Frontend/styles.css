@@ -41,6 +41,7 @@ a {
 
 .nav-links {
     display: flex;
+    align-items: center;
     gap: 24px;
 }
 
@@ -51,6 +52,143 @@ a {
 
 .nav-links a:hover {
     color: #245dcc;
+}
+
+.profile-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.profile-menu[hidden],
+.profile-dropdown[hidden] {
+    display: none;
+}
+
+.profile-trigger {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 40px;
+    padding: 0 2px;
+    border: 0;
+    background: transparent;
+    color: #152440;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.profile-trigger:hover {
+    color: #245dcc;
+}
+
+.profile-trigger:focus-visible {
+    border-radius: 8px;
+    outline: 3px solid #f5b942;
+    outline-offset: 4px;
+}
+
+.account-avatar {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border-radius: 50%;
+    background: #e9eef8;
+    color: #152440;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.profile-first-name {
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-chevron {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+}
+
+.profile-dropdown {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 260px;
+    max-width: calc(100vw - 32px);
+    padding: 10px;
+    border: 1px solid #dfe6f1;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 12px 30px rgba(21, 36, 64, 0.16);
+}
+
+.profile-identity {
+    padding: 8px 10px 12px;
+}
+
+.profile-full-name {
+    margin: 0;
+    color: #152440;
+    font-weight: bold;
+}
+
+.profile-username {
+    margin: 4px 0 0;
+    color: #52617a;
+    font-size: 14px;
+}
+
+.profile-dropdown-links {
+    display: grid;
+    gap: 2px;
+}
+
+.profile-dropdown a {
+    display: block;
+    padding: 10px;
+    border-radius: 8px;
+    color: #152440;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.profile-dropdown a:hover {
+    background: #f2f5fa;
+    color: #245dcc;
+}
+
+.profile-dropdown a:focus-visible {
+    outline: 3px solid #f5b942;
+    outline-offset: 1px;
+}
+
+.profile-divider {
+    margin: 8px 0;
+    border-top: 1px solid #e6ebf3;
+}
+
+.profile-dropdown a[aria-disabled="true"] {
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+@media (max-width: 700px) {
+    .nav-links.is-authenticated {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .home-page .nav-links.is-authenticated {
+        justify-content: flex-end;
+    }
 }
 
 .hero {
@@ -633,12 +771,22 @@ a:focus-visible {
 .home-page .how-it-works-inner {
     max-width: 1120px;
     margin: 0 auto;
-    padding: 72px 24px;
+    padding: 64px 24px 72px;
 }
 
 .home-page .section-heading {
-    margin-bottom: 28px;
-    text-align: left;
+    max-width: 760px;
+    margin: 0 auto 30px;
+    text-align: center;
+}
+
+.home-page .section-eyebrow {
+    margin: 0 0 8px;
+    color: #245dcc;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
 }
 
 .home-page .home-cta p {
@@ -652,20 +800,30 @@ a:focus-visible {
 
 .home-page .section-heading h2 {
     margin: 0;
-    font-size: clamp(28px, 4vw, 38px);
+    color: #152440;
+    font-size: clamp(30px, 4vw, 40px);
+    line-height: 1.15;
+}
+
+.home-page .section-subtitle {
+    margin: 12px auto 0;
+    color: #52617a;
+    font-size: 16px;
 }
 
 .home-page .steps {
+    min-height: 488px;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
 .home-page .step-slide {
+    min-height: 488px;
     display: grid;
-    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
     align-items: center;
-    gap: clamp(32px, 6vw, 80px);
+    gap: clamp(32px, 5vw, 56px);
     animation: home-step-enter 220ms ease both;
 }
 
@@ -674,20 +832,20 @@ a:focus-visible {
 }
 
 .home-page .step-copy {
-    max-width: 380px;
+    max-width: 400px;
 }
 
 .home-page .step-label {
-    margin: 0 0 18px;
+    margin: 0 0 16px;
     color: #245dcc;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: bold;
-    letter-spacing: 1.2px;
+    letter-spacing: 1.4px;
 }
 
 .home-page .step-slide h3 {
-    margin: 0 0 14px;
-    font-size: clamp(32px, 4vw, 46px);
+    margin: 0 0 12px;
+    font-size: clamp(30px, 3.8vw, 44px);
     line-height: 1.12;
     letter-spacing: -0.8px;
 }
@@ -695,7 +853,7 @@ a:focus-visible {
 .home-page .step-copy > p:not(.step-label) {
     margin: 0;
     color: #52617a;
-    font-size: 17px;
+    font-size: 16px;
 }
 
 .home-page .steps-viewport:focus-visible {
@@ -705,31 +863,46 @@ a:focus-visible {
 }
 
 .home-page .steps-viewport {
+    min-height: 488px;
     touch-action: pan-y;
+}
+
+.home-page .carousel-panel {
+    position: relative;
+    padding: 36px 40px;
+    border: 1px solid #dfe6f1;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 10px 28px rgba(21, 36, 64, 0.08);
 }
 
 .home-page .step-visual {
     min-width: 0;
     margin: 0;
-    padding: clamp(18px, 3vw, 28px);
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 22px;
     border: 1px solid #dfe6f1;
-    border-radius: 12px;
-    background: #eaf1ff;
+    border-radius: 10px;
+    background: #eff4fc;
 }
 
 .home-page .step-visual figcaption {
-    margin-bottom: 14px;
-    color: #52617a;
+    margin-bottom: 12px;
+    color: #465875;
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 1px;
 }
 
 .home-page .example-window {
-    padding: 20px;
+    padding: 18px;
     border: 1px solid #dfe6f1;
     border-radius: 8px;
     background: #ffffff;
+    box-shadow: 0 2px 8px rgba(21, 36, 64, 0.04);
 }
 
 .home-page .example-window-heading {
@@ -742,12 +915,16 @@ a:focus-visible {
 }
 
 .home-page .example-window-heading span {
-    color: #52617a;
-    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #eaf1ff;
+    color: #234f99;
+    font-size: 11px;
+    font-weight: bold;
 }
 
 .home-page .example-field {
-    margin-top: 14px;
+    margin-top: 12px;
 }
 
 .home-page .example-field > span,
@@ -755,7 +932,7 @@ a:focus-visible {
 .home-page .example-portfolio-section > strong {
     display: block;
     margin-bottom: 6px;
-    color: #52617a;
+    color: #465875;
     font-size: 12px;
 }
 
@@ -773,10 +950,11 @@ a:focus-visible {
 }
 
 .home-page .example-project {
-    padding: 22px;
+    padding: 20px;
     border: 1px solid #dfe6f1;
     border-radius: 8px;
     background: #ffffff;
+    box-shadow: 0 2px 8px rgba(21, 36, 64, 0.04);
 }
 
 .home-page .example-category {
@@ -810,8 +988,8 @@ a:focus-visible {
 }
 
 .home-page .example-project-detail {
-    margin-top: 16px;
-    padding-top: 14px;
+    margin-top: 14px;
+    padding-top: 12px;
     border-top: 1px solid #dfe6f1;
 }
 
@@ -836,17 +1014,18 @@ a:focus-visible {
 .home-page .example-profile {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 20px;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #294976;
     border-radius: 8px;
     background: #101e38;
     color: #ffffff;
 }
 
 .home-page .example-avatar {
-    width: 48px;
-    height: 48px;
-    flex: 0 0 48px;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
     display: grid;
     place-items: center;
     border: 1px solid #839bbf;
@@ -867,13 +1046,13 @@ a:focus-visible {
 }
 
 .home-page .step-slide .example-portfolio-bio {
-    margin: 14px 0;
+    margin: 12px 0;
     color: #52617a;
     font-size: 13px;
 }
 
 .home-page .example-portfolio-section {
-    padding: 14px;
+    padding: 12px;
     border: 1px solid #dfe6f1;
     border-radius: 8px;
     background: #ffffff;
@@ -884,8 +1063,8 @@ a:focus-visible {
 }
 
 .home-page .example-portfolio-project {
-    margin-top: 12px;
-    padding: 16px;
+    margin-top: 10px;
+    padding: 14px;
     border: 1px solid #dfe6f1;
     border-radius: 8px;
     background: #ffffff;
@@ -897,30 +1076,74 @@ a:focus-visible {
 
 .home-page .step-navigation {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0 24px;
-    margin-top: 28px;
-    border-bottom: 1px solid #dfe6f1;
+    max-width: 760px;
+    margin: 0 auto 20px;
 }
 
 .home-page .step-navigation-button {
-    flex: 1 1 150px;
-    padding: 12px 0;
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px 6px;
     border: 0;
-    border-bottom: 2px solid transparent;
-    margin-bottom: -1px;
     background: transparent;
     color: #52617a;
     font: inherit;
     font-size: 14px;
     font-weight: bold;
-    text-align: left;
+    text-align: center;
     white-space: nowrap;
     cursor: pointer;
 }
 
+.home-page .step-navigation-button:not(:last-child)::after {
+    position: absolute;
+    top: 18px;
+    right: calc(-50% + 20px);
+    left: calc(50% + 20px);
+    height: 2px;
+    background: #c7d4e6;
+    content: "";
+    pointer-events: none;
+}
+
+.home-page .step-navigation-marker {
+    position: relative;
+    z-index: 1;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #b9c9df;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #52617a;
+    font-size: 12px;
+    line-height: 1;
+}
+
+.home-page .step-navigation-label {
+    color: #52617a;
+    font-size: 14px;
+    line-height: 1.3;
+}
+
 .home-page .step-navigation-button[aria-current="step"] {
-    border-bottom-color: #245dcc;
+    color: #152440;
+}
+
+.home-page .step-navigation-button[aria-current="step"] .step-navigation-marker {
+    border-color: #152440;
+    background: #152440;
+    color: #ffffff;
+    box-shadow: 0 0 0 3px #eaf1ff;
+}
+
+.home-page .step-navigation-button[aria-current="step"] .step-navigation-label {
     color: #152440;
 }
 
@@ -930,38 +1153,91 @@ a:focus-visible {
     outline-offset: 3px;
 }
 
+.home-page .step-navigation-button:hover .step-navigation-label {
+    color: #245dcc;
+}
+
 .home-page .carousel-controls {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 14px;
-    margin-top: 16px;
+    position: absolute;
+    bottom: 28px;
+    left: 40px;
 }
 
 .home-page .carousel-arrow {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     display: grid;
     place-items: center;
     padding: 0;
     border: 1px solid #dfe6f1;
-    border-radius: 50%;
-    background: transparent;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #152440;
     color: #234f99;
-    font-size: 20px;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1;
     cursor: pointer;
 }
 
 .home-page .carousel-arrow:hover {
     background: #eaf1ff;
+    border-color: #b9c9df;
 }
 
 .home-page .current-step {
-    min-width: 112px;
+    min-width: 104px;
     color: #52617a;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: bold;
     text-align: center;
+}
+
+@media (max-width: 800px) {
+    .home-page .how-it-works-inner {
+        padding: 48px 20px 56px;
+    }
+
+    .home-page .carousel-panel {
+        padding: 24px 20px;
+    }
+
+    .home-page .steps-viewport,
+    .home-page .steps,
+    .home-page .step-slide {
+        min-height: 760px;
+    }
+
+    .home-page .step-slide {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: center;
+        gap: 20px;
+    }
+
+    .home-page .step-visual {
+        min-height: 360px;
+    }
+
+    .home-page .carousel-controls {
+        position: static;
+        margin-top: 14px;
+    }
+}
+
+@media (max-width: 340px) {
+    .home-page .steps-viewport,
+    .home-page .steps,
+    .home-page .step-slide {
+        min-height: 840px;
+    }
+
+    .home-page .step-navigation-label {
+        font-size: 13px;
+    }
 }
 
 @keyframes home-step-enter {
@@ -1143,11 +1419,13 @@ a:focus-visible {
     }
 
     .home-page .step-navigation {
-        column-gap: 16px;
+        column-gap: 0;
     }
 
     .home-page .step-navigation-button {
-        flex-basis: 120px;
+        flex-basis: 0;
+        padding-right: 2px;
+        padding-left: 2px;
     }
 
     .home-page .home-testimonials {

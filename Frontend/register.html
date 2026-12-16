@@ -15,7 +15,9 @@
 
             <div class="nav-links">
                 <a href="index.html">Home</a>
-                <a href="login.html">Sign In</a>
+                <a href="login.html" data-auth-state="signed-out">Sign In</a>
+                <a href="register.html" data-auth-state="signed-out">Create Account</a>
+                <div class="profile-menu" data-profile-menu hidden></div>
             </div>
         </nav>
     </header>
@@ -116,5 +118,6 @@
         finally{button.disabled=false;}
       });
     </script>
+    <script src="navigation.js"></script>
 </body>
 </html>
