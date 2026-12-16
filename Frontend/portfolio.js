@@ -1,23 +1,14 @@
-// Only load your draft when opening the personal preview.
-if (new URLSearchParams(window.location.search).get("preview") === "1") {
-    const notice = document.querySelector(".sample-notice");
-
-    try {
-        const saved = localStorage.getItem("ric-portfolio-draft");
-        const draft = saved ? JSON.parse(saved) : null;
-
-        if (!draft || typeof draft !== "object" || Array.isArray(draft)) {
-            notice.textContent =
-                "No saved draft found. Open the editor and save your portfolio first.";
-        } else {
-            showDraft(draft);
-        }
-    } catch (error) {
-        notice.textContent =
-            "Your draft could not be loaded. Return to the editor and try saving again.";
-    }
+const params=new URLSearchParams(location.search);
+if(params.get('preview')==='1'||params.has('user')){
+ const notice=document.querySelector('.sample-notice');
+ const sections=document.querySelectorAll('.portfolio-page section');
+ sections.forEach(s=>s.hidden=true);
+ const isPublic=params.has('user');
+ api(isPublic?'/public/'+encodeURIComponent(params.get('user')):'/portfolio').then(draft=>{
+ sections.forEach(s=>s.hidden=false);showDraft(draft);
+ notice.textContent=isPublic?'Public portfolio':'Your saved portfolio preview';
+ }).catch(e=>{notice.textContent=e.message;});
 }
-
 function showDraft(draft) {
     function value(id) {
         return typeof draft[id] === "string" ? draft[id] : "";
@@ -44,7 +35,7 @@ function showDraft(draft) {
 
     const name = value("full-name") || "Your name";
 
-    document.title = name + " | Portfolio Preview";
+    document.title = name + " | Portfolio Bros";
 
     document.querySelector(".sample-notice").textContent =
         "Your draft preview · Saved in this browser · Not published";

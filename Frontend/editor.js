@@ -1,68 +1,23 @@
-const form = document.getElementById("editor-form");
-const message = document.getElementById("editor-message");
-const storageKey = "ric-portfolio-draft";
-
-const fieldIds = [
-    "full-name",
-    "major",
-    "graduation",
-    "headline",
-    "bio",
-    "skills",
-    "project-name",
-    "project-description",
-    "project-contribution",
-    "project-tools",
-    "project-link"
-];
-
-try {
-    const saved = localStorage.getItem(storageKey);
-
-    if (saved) {
-        const draft = JSON.parse(saved);
-
-        if (draft && typeof draft === "object") {
-            fieldIds.forEach(function (id) {
-                const field = document.getElementById(id);
-
-                if (field && typeof draft[id] === "string") {
-                    field.value = draft[id];
-                }
-            });
-
-            message.textContent = "Your saved draft has been loaded.";
-        }
-    }
-} catch (error) {
-    message.textContent =
-        "Could not load your draft: " + error.message;
+const form=document.getElementById('editor-form');
+const message=document.getElementById('editor-message');
+const fields=['full-name','major','graduation','headline','bio','skills','project-name','project-description','project-contribution','project-tools','project-link','visibility'];
+const submit=form.querySelector('button[type="submit"]');
+let username='';
+function publicLink(visibility){
+ const area=document.getElementById('public-link');area.replaceChildren();
+ if(visibility==='public'&&username){const link=document.createElement('a');link.href='portfolio.html?user='+encodeURIComponent(username);link.textContent='Open public portfolio';area.append(link);}
 }
-
-form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const draft = {};
-
-    fieldIds.forEach(function (id) {
-        const field = document.getElementById(id);
-
-        if (field) {
-            draft[id] = field.value.trim();
-        }
-    });
-
-    try {
-        localStorage.setItem(storageKey, JSON.stringify(draft));
-
-        message.textContent =
-            "Saved! Refresh this page to check that your name and major remain.";
-
-        message.scrollIntoView({ block: "nearest" });
-    } catch (error) {
-        message.textContent =
-            "Could not save your draft: " + error.message;
-    }
+async function init(){
+ submit.disabled=true;
+ try{const draft=await api('/portfolio');username=draft.username;for(const id of fields)document.getElementById(id).value=draft[id]||'';publicLink(draft.visibility);submit.disabled=false;message.textContent='Portfolio loaded.';}
+ catch(e){if(e.status===401)location.replace('login.html');else message.textContent=e.message;}
+}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();submit.disabled=true;
+ const data=Object.fromEntries(fields.map(id=>[id,document.getElementById(id).value.trim()]));
+ try{await api('/portfolio','PUT',data);message.textContent='Portfolio saved to MySQL.';publicLink(data.visibility);}
+ catch(e){message.textContent=e.message;if(e.status===401)location.replace('login.html');}
+ finally{submit.disabled=false;}
 });
-
-message.textContent = "Editor ready. Fill out your details and click Save Portfolio.";
+document.getElementById('logout').addEventListener('click',async()=>{try{await api('/logout','POST',{});location.href='login.html';}catch(e){message.textContent=e.message;}});
+init();

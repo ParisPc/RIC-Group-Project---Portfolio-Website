@@ -102,29 +102,19 @@
         </section>
     </main>
 
+    <script src="api.js"></script>
     <script>
-        const form = document.getElementById("register-form");
-        const password = document.getElementById("password");
-        const confirmation = document.getElementById("confirm-password");
-        const message = document.getElementById("register-message");
-
-        function checkPasswords() {
-            confirmation.setCustomValidity(
-                confirmation.value !== password.value
-                    ? "Passwords must match."
-                    : ""
-            );
-        }
-
-        password.addEventListener("input", checkPasswords);
-        confirmation.addEventListener("input", checkPasswords);
-
-        form.addEventListener("submit", function (event) {
-            event.preventDefault();
-
-            message.textContent =
-                "Account creation is not connected yet. This page is a frontend preview.";
-        });
+      document.getElementById("register-form").addEventListener("submit", async function(event){
+        event.preventDefault();
+        const message=document.getElementById("register-message");
+        const button=this.querySelector('button[type="submit"]');
+        const data=Object.fromEntries(["first-name","last-name","username","email","password"].map(key=>[key,document.getElementById(key).value]));
+        if(data.password!==document.getElementById("confirm-password").value){message.textContent="Passwords must match.";return;}
+        button.disabled=true;
+        try{await api("/register","POST",data);location.href="editor.html";}
+        catch(error){message.textContent=error.message;}
+        finally{button.disabled=false;}
+      });
     </script>
 </body>
 </html>
