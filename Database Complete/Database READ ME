@@ -2,9 +2,9 @@ Create an RDS MySQL 8.0 instance.
 
 Connect as the master user, and make sure the security group allows port 3306 from their IP or the web server.
 
-Run only one schema file: portfolio_schema.sql (secured) or portfolio_schema_no_security.sql.
+Run only one schema file: portfolio_schema.sql (secured) or portfolio_schema_no_security.sql. Both create the public_portfolios view required by the backend. The no-security version does not create a restricted application account; create a least-privilege account separately and do not connect the website as the database administrator.
 
-* I made one without the security options if the secure one doesnt work well the unsecured might work.
+The no-security version omits the restricted application account and SSL requirement; it still filters public portfolio data through the public_portfolios view. Both versions now include portfolio_sessions for persistent server-side logins. If using the no-security version, grant the app account SELECT, INSERT, UPDATE, and DELETE on portfolio_website.portfolio_sessions before starting the backend.
 
 In the secured version, replace REPLACE_WITH_STRONG_PASSWORD before running.
 
@@ -12,7 +12,7 @@ portfolio_test_data.sql is for a dev database only. Don't run it on the live sit
 
 For whoever writes the backend
 
-Use the exact lowercase table names: users, portfolios, projects, education, skills, user_skills. RDS treats table names as case-sensitive.
+Use the exact lowercase table names: users, portfolios, projects, education, skills, user_skills, portfolio_sessions. RDS treats table names as case-sensitive.
 
 Hash passwords with bcrypt or argon2 before saving them in password_hash.
 

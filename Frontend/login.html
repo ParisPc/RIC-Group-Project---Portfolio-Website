@@ -15,7 +15,9 @@
 
             <div class="nav-links">
                 <a href="index.html">Home</a>
-                <a href="register.html">Create Account</a>
+                <a href="login.html" data-auth-state="signed-out">Sign In</a>
+                <a href="register.html" data-auth-state="signed-out">Create Account</a>
+                <div class="profile-menu" data-profile-menu hidden></div>
             </div>
         </nav>
     </header>
@@ -62,13 +64,20 @@
         </section>
     </main>
 
+    <script src="api.js"></script>
     <script>
-        document.getElementById("login-form").addEventListener("submit", function (event) {
-            event.preventDefault();
-
-            document.getElementById("login-message").textContent =
-                "Sign-in is not connected yet. This page is a frontend preview.";
-        });
+      document.getElementById("login-form").addEventListener("submit", async function(event){
+        event.preventDefault();
+        const message=document.getElementById("login-message");
+        const button=this.querySelector('button[type="submit"]');
+        const data=Object.fromEntries(["email","password"].map(key=>[key,document.getElementById(key).value]));
+        
+        button.disabled=true;
+        try{await api("/login","POST",data);location.replace("portfolio.html?preview=1");}
+        catch(error){message.textContent=error.message;}
+        finally{button.disabled=false;}
+      });
     </script>
+    <script src="navigation.js"></script>
 </body>
 </html>

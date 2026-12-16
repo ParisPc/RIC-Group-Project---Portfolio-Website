@@ -1,6 +1,6 @@
 -- =============================================================
 -- Portfolio Bros - Database Schema, NO EXTRA SECURITY (MySQL 8.0 / Amazon RDS)
--- (No public view, no limited app user. The app would connect as the RDS master user.)
+-- (No limited app user. Create a least-privilege app account separately.)
 -- Run this ONCE, as the RDS master user.
 -- Table names are all lowercase because MySQL on RDS (Linux)
 -- treats table names as case-sensitive.
@@ -86,3 +86,26 @@ CREATE TABLE user_skills (
     FOREIGN KEY (user_id)  REFERENCES users(user_id)   ON DELETE CASCADE,
     FOREIGN KEY (skill_id) REFERENCES skills(skill_id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+-- 7. PERSISTENT EXPRESS SESSIONS
+CREATE TABLE portfolio_sessions (
+    session_id   VARCHAR(128) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    expires_at   BIGINT UNSIGNED NOT NULL,
+    session_data MEDIUMTEXT NOT NULL,
+    PRIMARY KEY (session_id),
+    KEY idx_portfolio_sessions_expires_at (expires_at)
+) ENGINE=InnoDB;
+
+-- The backend uses this view for public pages so private portfolios stay hidden.
+CREATE OR REPLACE VIEW public_portfolios AS
+SELECT
+    p.portfolio_id,
+    u.user_id,
+    u.username,
+    u.first_name,
+    u.last_name,
+    p.headline,
+    p.about_me
+FROM portfolios p
+JOIN users u ON u.user_id = p.user_id
+WHERE p.visibility = 'public';

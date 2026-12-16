@@ -16,6 +16,9 @@
             <div class="nav-links">
                 <a href="index.html">Home</a>
                 <a href="portfolio.html">Sample Portfolio</a>
+                <a href="login.html" data-auth-state="signed-out">Sign In</a>
+                <a href="register.html" data-auth-state="signed-out">Create Account</a>
+                <div class="profile-menu" data-profile-menu hidden></div>
             </div>
         </nav>
     </header>
@@ -26,7 +29,7 @@
             Add your background, skills, and projects.
         </p>
         <p class="sample-notice">
-            Drafts are saved only in this browser. They are not published.
+            Your portfolio is saved in the database. It stays private unless you publish it.
         </p>
 
         <form id="editor-form">
@@ -142,6 +145,8 @@
                 </div>
             </section>
 
+            <div class="form-group"><label for="visibility">Visibility</label><select id="visibility"><option value="private">Private draft</option><option value="public">Public portfolio</option></select></div>
+            <p id="public-link"></p>
             <div class="editor-actions">
                 <button class="button button-primary" type="submit">
                     Save Portfolio
@@ -159,6 +164,8 @@
         <p>RIC Student Portfolios · A student-built project</p>
     </footer>
 
+    <script src="api.js"></script>
     <script src="editor.js"></script>
+    <script src="navigation.js"></script>
 </body>
 </html>

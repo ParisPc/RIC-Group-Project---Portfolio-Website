@@ -1,0 +1,19 @@
+{
+  "name": "portfolio-bros",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check mysql-session-store.js && node --check test/integration.test.js && node --check test/mysql-session-store.test.js",
+    "test": "node --test",
+    "test:integration": "node --test test/integration.test.js",
+    "test:unit": "node --test test/mysql-session-store.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mysql2": "^3.14.0",
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^16.5.0",
+    "express-session": "^1.18.1",
+    "express-rate-limit": "^7.5.0"
+  }
+}

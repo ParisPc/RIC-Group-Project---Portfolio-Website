@@ -86,6 +86,15 @@ CREATE TABLE user_skills (
     FOREIGN KEY (skill_id) REFERENCES skills(skill_id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
+-- 7. PERSISTENT EXPRESS SESSIONS
+CREATE TABLE portfolio_sessions (
+    session_id   VARCHAR(128) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    expires_at   BIGINT UNSIGNED NOT NULL,
+    session_data MEDIUMTEXT NOT NULL,
+    PRIMARY KEY (session_id),
+    KEY idx_portfolio_sessions_expires_at (expires_at)
+) ENGINE=InnoDB;
+
 -- =============================================================
 -- BASIC SECURITY
 -- =============================================================
@@ -106,11 +115,17 @@ JOIN users u ON u.user_id = p.user_id
 WHERE p.visibility = 'public';
 
 -- B. Least-privilege account for the website.
---    The app should connect with THIS user, never the master user.
---    !! Replace the password before running. Do not commit it to GitHub. !!
+--
 CREATE USER IF NOT EXISTS 'portfolio_app'@'%'
     IDENTIFIED BY 'REPLACE_WITH_STRONG_PASSWORD'
     REQUIRE SSL;
 
-GRANT SELECT, INSERT, UPDATE, DELETE ON portfolio_website.* TO 'portfolio_app'@'%';
--- (No DROP, ALTER, CREATE or GRANT rights.)
+GRANT SELECT, INSERT, UPDATE ON portfolio_website.users TO 'portfolio_app'@'%';
+GRANT SELECT, INSERT, UPDATE ON portfolio_website.portfolios TO 'portfolio_app'@'%';
+GRANT SELECT, INSERT, UPDATE, DELETE ON portfolio_website.projects TO 'portfolio_app'@'%';
+GRANT SELECT, INSERT, UPDATE ON portfolio_website.education TO 'portfolio_app'@'%';
+GRANT SELECT, INSERT, UPDATE ON portfolio_website.skills TO 'portfolio_app'@'%';
+GRANT SELECT, INSERT, UPDATE, DELETE ON portfolio_website.user_skills TO 'portfolio_app'@'%';
+GRANT SELECT, INSERT, UPDATE, DELETE ON portfolio_website.portfolio_sessions TO 'portfolio_app'@'%';
+GRANT SELECT ON portfolio_website.public_portfolios TO 'portfolio_app'@'%';
+-- The app account cannot delete users or modify the schema.
